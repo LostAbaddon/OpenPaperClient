@@ -1,0 +1,23 @@
+{
+  "name": "open-paper-client",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "OpenPaper · 五端客户端与网页后台（OpenPaperProtocol 1.0.0）",
+  "scripts": {
+    "test": "pnpm -r --workspace-concurrency=1 run test",
+    "test:core": "pnpm -F @opp/core test",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "dev:web": "pnpm -F @opp/web dev",
+    "dev:server": "pnpm -F @opp/web-server dev",
+    "web:build": "pnpm -F @opp/web build",
+    "server:build": "pnpm -F @opp/web-server build",
+    "dist:build": "node scripts/build-installers.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "packageManager": "pnpm@12.3.4"
+}

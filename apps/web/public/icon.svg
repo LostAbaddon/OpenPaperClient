@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="OpenPaper">
+  <rect width="128" height="128" rx="29" fill="#1D4ED8"/>
+  <path d="M24.5 48a8 8 0 0 1 8-8h26l18 18v44a8 8 0 0 1-8 8h-36a8 8 0 0 1-8-8z" fill="#fff"/>
+  <path d="M58.5 40v10a8 8 0 0 0 8 8h10z" fill="#A9BCF0"/>
+  <rect x="34.5" y="68" width="30" height="5.5" rx="2.75" fill="#1D4ED8"/>
+  <rect x="34.5" y="79" width="20" height="5.5" rx="2.75" fill="#1D4ED8"/>
+  <rect x="34.5" y="90" width="25" height="5.5" rx="2.75" fill="#1D4ED8"/>
+  <path transform="translate(91.5 31) rotate(-45) scale(1.6) translate(-12.5 -12)" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="#fff"/>
+</svg>

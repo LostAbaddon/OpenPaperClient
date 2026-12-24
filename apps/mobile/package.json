@@ -1,0 +1,24 @@
+{
+  "name": "@opp/mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "OpenPaper 移动壳（Capacitor，iOS / Android）",
+  "scripts": {
+    "sync": "cap sync",
+    "open:ios": "cap open ios",
+    "open:android": "cap open android",
+    "build:android": "cap copy android && cd android && ./gradlew assembleRelease",
+    "build:ios": "cap sync ios && node scripts/build-ios.mjs",
+    "add:android": "cap add android",
+    "add:ios": "cap add ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

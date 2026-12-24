@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "OpenPaper 桌面壳默认能力：窗口与外部链接打开",
+  "windows": ["main"],
+  "permissions": ["core:default", "opener:default"]
+}

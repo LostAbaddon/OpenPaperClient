@@ -1,0 +1,22 @@
+{
+  "port": 8781,
+  "dataDir": "./data",
+  "publicOrigin": "http://localhost:8781",
+  "tokenEncKey": null,
+  "allowPrivateGitHosts": false,
+  "privateGitHosts": [],
+  "allowHttpGit": false,
+  "fetchTimeoutMs": 30000,
+  "fetchMaxBytes": 16777216,
+  "fetchIntervalHours": 6,
+  "mailFrom": "no-reply@localhost",
+  "smtpUrl": null,
+  "googleClientId": null,
+  "googleClientSecret": null,
+  "wechatAppId": null,
+  "wechatAppSecret": null,
+  "wechatRedirectUri": null,
+  "webDist": "../web/dist",
+  "logLevel": "info",
+  "ipRateLimitPerMinute": null
+}

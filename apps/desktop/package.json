@@ -1,0 +1,19 @@
+{
+  "name": "@opp/desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "OpenPaper 桌面壳（Tauri 2，macOS / Windows）",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug --no-bundle",
+    "build:dmg": "pnpm run build:dmg:arm64 && pnpm run build:dmg:x64",
+    "build:dmg:arm64": "tauri build --target aarch64-apple-darwin --bundles dmg",
+    "build:dmg:x64": "tauri build --target x86_64-apple-darwin --bundles dmg",
+    "build:win": "tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis",
+    "dist:collect": "node scripts/collect-installers.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

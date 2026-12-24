@@ -1,0 +1,5 @@
+MathJax 4.1.3
+
+- tex-svg.js、LICENSE：npm 包 mathjax@4.1.3（https://www.npmjs.com/package/mathjax/v/4.1.3，tex-svg 组合组件，SVG 输出）
+- font/svg/dynamic/*.js：npm 包 @mathjax/mathjax-newcm-font@4.1.3 的 svg/dynamic（https://www.npmjs.com/package/@mathjax/mathjax-newcm-font/v/4.1.3），
+  由 tex-svg.js 的 svg.dynamicPrefix 按需加载（非拉丁字形等）

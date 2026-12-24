@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OpenPaper</string>
+    <string name="title_activity_main">OpenPaper</string>
+    <string name="package_name">com.cyprite.openpaper</string>
+    <string name="custom_url_scheme">com.cyprite.openpaper</string>
+</resources>

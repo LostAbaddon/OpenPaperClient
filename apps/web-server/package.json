@@ -1,0 +1,26 @@
+{
+  "name": "@opp/web-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "dev": "node --watch --import tsx src/index.ts",
+    "start": "node --import tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@opp/core": "workspace:*",
+    "@opp/git": "workspace:*",
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "@opp/identity": "workspace:*"
+  }
+}

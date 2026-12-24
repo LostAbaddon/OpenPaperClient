@@ -1,0 +1,21 @@
+node_modules/
+build/
+.swiftpm/
+*.local
+.env
+.env.local
+.env.*.local
+# 本机后台配置（可含机密，不入库；模板见 apps/web-server/config.example.json）
+apps/web-server/config.json
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+coverage/
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/ios/App/Pods/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+*.tsbuildinfo
