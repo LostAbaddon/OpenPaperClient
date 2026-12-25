@@ -43,7 +43,7 @@ export function detectPlatform(): Platform {
 /** 设置页最下方那行系统信息：应用版本、OPP 协议版本、构建日期、运行端。 */
 export function systemInfo(): SystemInfo {
   return {
-    version: injected(() => __APP_VERSION__, '1.0.0'),
+    version: injected(() => __APP_VERSION__, '1.1.0'),
     protocol: injected(() => __OPP_PROTOCOL__, '1.0.0'),
     build: injected(() => __APP_BUILD__, ''),
     platform: detectPlatform(),

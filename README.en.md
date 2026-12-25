@@ -5,13 +5,25 @@
 | Item | Value |
 | --- | --- |
 | Author | LostAbaddon |
-| App version | 1.0.0 |
+| App version | 1.1.0 |
 | Protocol | OpenPaperProtocol (OPP) 1.0.0 |
 | Platforms | macOS · Windows · Android · iOS · Web |
 
 [中文](README.md) | English
 
 **Protocol**: OpenPaper is a client implementation of [OpenPaperProtocol (OPP) 1.0.0](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md) — the formats, signature rules and aggregation rules for the files under `.opp/` are defined by that protocol, and this app reads, verifies, subscribes and sorts accordingly. For an overview, see the [README of the OpenPaperProtocol repository](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/README.md).
+
+## What's new in 1.1.0
+
+**1.1.0 strengthens paper search**: the feed's search box is upgraded from a whole-input keyword substring match to search formulas — narrow by field and by publication time, and combine conditions with and / or / not.
+
+- **Base terms**: `xxx` and `(xxx)` are a bare keyword searched in title, abstract, authors and categories (case-insensitive; a phrase such as `(Lost Abaddon)` matches as a whole); `T(xxx)` searches only the title, `D(xxx)` only the abstract, `A(xxx)` only authors, `C(xxx)` only categories; `P c time` compares the publication time, where `c` is one of `<`, `>`, `=`, `<=`, `>=`, `<>` and `time` is written `YYYY/MM/DD` or `YY/MM/DD` (a two-digit year means 20YY), optionally followed by `hh:mm` or `hh:mm:ss` (local time zone; omitted hours/minutes/seconds are 0).
+- **Operators**: `+` or, `*` and, `!` not, parentheses for grouping, precedence `!` > `*` > `+`. For example `(A(LostAbaddon) * D(量子)) + (T(量子) * !D(黑洞))`, `Lost * (Abaddon + Tartarus)`, `(Wahaha Dada) * (P < 2026/12/31 12:30)`, `Alignment + LEAN` (the union of the two keyword searches).
+- **Errors are reported in place**: an unknown field, an unmatched parenthesis, an invalid time and so on are shown in red under the search box; no paper list is shown, and it is not passed off as "no matching papers" — that message appears only when a valid formula matches nothing.
+- **Without a formula** it is still keyword search: a paper matches when title, abstract, authors or categories contain the input, and inputs such as `GPT (2024)` or `3D (2024)` are not treated as formulas.
+- Category tags and the four sort modes (Standard / Newest / Oldest first / Custom weights) are unchanged; the app version is bumped to 1.1.0 on all five clients and in the system info at the bottom of Me → Settings, while the protocol stays OpenPaperProtocol 1.0.0.
+
+For the full syntax and rules see [Reading in the feed](#reading-in-the-feed).
 
 ## What it is
 
@@ -24,6 +36,7 @@
 
 ## Contents
 
+- [What's new in 1.1.0](#whats-new-in-110)
 - [Download](#download)
 - [Interface and navigation](#interface-and-navigation)
 - [First launch and initialization](#first-launch-and-initialization)
@@ -39,16 +52,44 @@
 
 ## Download
 
+### Latest 1.1.0
+
 | Platform | Architecture | Installer | Size |
 | --- | --- | --- | --- |
-| macOS | Apple Silicon (arm64) | [openpaper_v1.0.0_arm64.dmg](dist/openpaper_v1.0.0_arm64.dmg) | 6,164,367 bytes |
-| macOS | Intel (x64) | [openpaper_v1.0.0_x64.dmg](dist/openpaper_v1.0.0_x64.dmg) | 6,390,540 bytes |
-| Windows | x64 | [openpaper_v1.0.0.exe](dist/openpaper_v1.0.0.exe) | 5,311,258 bytes |
-| Android | Android 8.0 or later | [openpaper_v1.0.0.apk](dist/openpaper_v1.0.0.apk) | 5,087,689 bytes |
+| macOS | Apple Silicon (arm64) | [openpaper_v1.1.0_arm64.dmg](dist/openpaper_v1.1.0_arm64.dmg) | 6,166,658 bytes |
+| macOS | Intel (x64) | [openpaper_v1.1.0_x64.dmg](dist/openpaper_v1.1.0_x64.dmg) | 6,393,567 bytes |
+| Windows | x64 | [openpaper_v1.1.0.exe](dist/openpaper_v1.1.0.exe) | 5,313,887 bytes |
+| Android | Android 8.0 or later | [openpaper_v1.1.0.apk](dist/openpaper_v1.1.0.apk) | 5,091,161 bytes |
 
 SHA-256:
 
 ```
+2692f711bdb541b2a84a8557ce027c1146c84d52a8a20dbd606d1cc0e87a943e  openpaper_v1.1.0_arm64.dmg
+3477c5bebb24148022fac2223a018895db7b08fe0410335406ab53779656d062  openpaper_v1.1.0_x64.dmg
+c5875ed39b28f9bb6f42920aa0eda09e230e605605128ea23b2ecafdaac4463c  openpaper_v1.1.0.exe
+d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1.0.apk
+```
+
+### Older versions
+
+| Version | Platform | Architecture | Installer | Size |
+| --- | --- | --- | --- | --- |
+| 1.1.0 | macOS | Apple Silicon (arm64) | [openpaper_v1.1.0_arm64.dmg](dist/openpaper_v1.1.0_arm64.dmg) | 6,166,658 bytes |
+| 1.1.0 | macOS | Intel (x64) | [openpaper_v1.1.0_x64.dmg](dist/openpaper_v1.1.0_x64.dmg) | 6,393,567 bytes |
+| 1.1.0 | Windows | x64 | [openpaper_v1.1.0.exe](dist/openpaper_v1.1.0.exe) | 5,313,887 bytes |
+| 1.1.0 | Android | Android 8.0 or later | [openpaper_v1.1.0.apk](dist/openpaper_v1.1.0.apk) | 5,091,161 bytes |
+| 1.0.0 | macOS | Apple Silicon (arm64) | [openpaper_v1.0.0_arm64.dmg](dist/openpaper_v1.0.0_arm64.dmg) | 6,164,367 bytes |
+| 1.0.0 | macOS | Intel (x64) | [openpaper_v1.0.0_x64.dmg](dist/openpaper_v1.0.0_x64.dmg) | 6,390,540 bytes |
+| 1.0.0 | Windows | x64 | [openpaper_v1.0.0.exe](dist/openpaper_v1.0.0.exe) | 5,311,258 bytes |
+| 1.0.0 | Android | Android 8.0 or later | [openpaper_v1.0.0.apk](dist/openpaper_v1.0.0.apk) | 5,087,689 bytes |
+
+SHA-256:
+
+```
+2692f711bdb541b2a84a8557ce027c1146c84d52a8a20dbd606d1cc0e87a943e  openpaper_v1.1.0_arm64.dmg
+3477c5bebb24148022fac2223a018895db7b08fe0410335406ab53779656d062  openpaper_v1.1.0_x64.dmg
+c5875ed39b28f9bb6f42920aa0eda09e230e605605128ea23b2ecafdaac4463c  openpaper_v1.1.0.exe
+d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1.0.apk
 028314bc0ce052b95f4b6419fb9798a3a8f262d66bea4d33e722a90ad29835de  openpaper_v1.0.0_arm64.dmg
 8ac41c1382b8ba5259a6dcf9d98175500d29eac46a421ca35a3c0487ae545e9c  openpaper_v1.0.0_x64.dmg
 9835e4d4c3f60d666b2cc51485dc98429e6d4d7e9fbfbfe337c1dc92d0639859  openpaper_v1.0.0.exe
@@ -66,7 +107,7 @@ Four top-level entries (a bottom tab bar on phones, a side rail on wide screens)
 
 | Entry | What it holds |
 | --- | --- |
-| Papers | One list aggregating all subscriptions: search, sorting, category tags |
+| Papers | One list aggregating all subscriptions: search (keywords and search formulas), sorting, category tags |
 | Publish | The paper form (`/publish`) |
 | Subscriptions | Subscription list: add, refresh, pause / resume, unsubscribe, import from a subscription list |
 | Me | My repository · My ratings & comments · Devices & keys · Blocks · Settings |
@@ -162,7 +203,7 @@ Where: **Subscriptions** (`/subscriptions`).
 
 ### Reading in the feed
 
-- The search box filters by title, author and category as you type; category tags narrow to one category; four sort modes: Standard (rating + time), Newest, Oldest first, Custom weights.
+- The search box filters as you type and supports search formulas. A base term has three forms: `xxx` and `(xxx)` are a bare keyword searched in title, abstract, authors and categories (case-insensitive; a phrase such as `(Lost Abaddon)` matches as a whole); `T(xxx)` limits to the title, `D(xxx)` to the abstract, `A(xxx)` to authors, `C(xxx)` to categories; `P c time` compares the publication time, with `c` one of `<`, `>`, `=`, `<=`, `>=`, `<>`, and `time` written `YYYY/MM/DD` or `YY/MM/DD`, optionally with `hh:mm` or `hh:mm:ss` (local time zone; omitted hours/minutes/seconds are 0; a two-digit year means 20YY). Base terms combine with `+` or, `*` and, `!` not and parentheses for grouping — for example `(A(LostAbaddon) * D(量子)) + (T(量子) * !D(黑洞))`, `Lost * (Abaddon + Tartarus)`, `(Wahaha Dada) * (P < 2026/12/31 12:30)`, `Alignment + LEAN` (the union of the two keyword searches). Any input containing `+` / `*` / `!`, a single English letter followed by parentheses (`X(…)`), `P` followed by a comparison operator, or the whole input wrapped in parentheses (`(xxx)`) is parsed as a formula; only `T` / `D` / `A` / `C` are accepted as fields, and a malformed formula is reported in place rather than shown as no results. Otherwise the whole input searches title, abstract, authors and categories as keywords. Category tags narrow to one category; four sort modes: Standard (rating + time), Newest, Oldest first, Custom weights.
 - Paper row: authors · category · venue (when present) · publication date `YYYY/MM/DD` · number of sources, on one line.
 - Paging: 20 items at a time; scrolling to the end loads the next 20 automatically and stops when everything is loaded; changing the search text or sort mode goes back to the first 20. The paper list on an author page is paged the same way.
 - Swipe a paper row left: **Rate** (opens the detail page to rate), **Block this paper**.
@@ -227,7 +268,7 @@ All of these write operations require a connected repository and an unlocked pri
   - Appearance: follow system / light / dark
   - Language: 中文 / English
   - Ranking weights: α (own rating), β (others' ratings), γ (time), with the constraint α ≥ β + γ and the three summing to 1
-  - One small line at the very bottom of the page: `OpenPaper 1.0.0 · protocol 1.0.0 · <client> · build YYYY/MM/DD`
+  - One small line at the very bottom of the page: `OpenPaper 1.1.0 · protocol 1.0.0 · <client> · build YYYY/MM/DD`
 - **Me → My ratings & comments**: lists the ratings and comments you have given.
 - **Export data / Log out** live on the Me page.
 
@@ -280,7 +321,7 @@ pnpm dist:build                    # all three in one go, collected into dist/op
 - Both macOS architectures need the two Rust targets: `rustup target add aarch64-apple-darwin x86_64-apple-darwin`.
 - Cross-compiling for Windows needs the `x86_64-pc-windows-msvc` target, `cargo-xwin`, LLVM (`llvm-rc` / `clang-cl` / `lld-link`) and NSIS (`makensis`).
 - The Android release is signed with `apps/mobile/android/openpaper-release.jks` and `apps/mobile/android/keystore.properties` (both excluded from version control; every future upgrade must use the same key).
-- iOS: `pnpm -F @opp/mobile build:ios` (`cap sync ios` → archive → export ipa) needs Xcode 26, a signed-in Apple account and `DEVELOPMENT_TEAM`; the project is ready (`MARKETING_VERSION` 1.0.0) but no signed package has been produced yet.
+- iOS: `pnpm -F @opp/mobile build:ios` (`cap sync ios` → archive → export ipa) needs Xcode 26, a signed-in Apple account and `DEVELOPMENT_TEAM`; the project is ready (`MARKETING_VERSION` 1.1.0) but no signed package has been produced yet.
 
 ## Documentation
 

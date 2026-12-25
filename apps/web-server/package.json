@@ -1,6 +1,6 @@
 {
   "name": "@opp/web-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "main": "./src/index.ts",
   "scripts": {
@@ -17,10 +17,11 @@
     "fastify": "^5.12.10"
   },
   "devDependencies": {
+    "@opp/identity": "workspace:*",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.0.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.2",
-    "vitest": "^3.2.4",
-    "@opp/identity": "workspace:*"
+    "vitest": "^3.2.4"
   }
 }

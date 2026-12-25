@@ -12,6 +12,7 @@ import {
   sortPapers,
   applyBlocks,
   isBlocked,
+  keywordSearchText,
   normalizeCategory,
   type Author,
   type Block,
@@ -381,7 +382,7 @@ export function buildView(snapshot: SnapshotLike, opts: ViewOptions): ViewResult
       unverified_alias: alias.unverified.includes(entityId),
       publisher_ids: [...new Set(list.map((e) => e.publisher_id))],
       repo_urls: [...new Set(list.map((e) => e.repo_url))],
-      _searchText: `${pj.title} ${(pj.authors ?? []).map((a) => a.name).join(' ')} ${(pj.categories ?? []).join(' ')} ${pj.abstract ?? ''}`,
+      _searchText: keywordSearchText({ title: pj.title, authors: pj.authors, categories: pj.categories, abstract: pj.abstract }),
     };
     entitiesRaw.push(entity);
     for (const id of aliasIds) byPaperId.set(id, entity);

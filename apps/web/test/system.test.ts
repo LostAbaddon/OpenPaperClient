@@ -33,10 +33,10 @@ describe('lib/system', () => {
     expect(detectPlatform()).toBe('linux');
   });
 
-  it('systemInfo 给出 1.0.0 版本与协议，构建日期是 YYYY/MM/DD 或空串', () => {
+  it('systemInfo 给出 1.1.0 版本与协议，构建日期是 YYYY/MM/DD 或空串', () => {
     stubWindow({});
     const info = systemInfo();
-    expect(info.version).toBe('1.0.0');
+    expect(info.version).toBe('1.1.0');
     expect(info.protocol).toBe('1.0.0');
     expect(info.platform).toBe('web');
     expect(info.build === '' || /^\d{4}\/\d{2}\/\d{2}$/.test(info.build)).toBe(true);

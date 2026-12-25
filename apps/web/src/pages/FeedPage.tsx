@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AppBar, BottomSheet, EmptyState, PaperCard, SwipeRow, Working } from '../components/ui';
 import { useApp } from '../lib/state';
 import { usePagedList } from '../lib/paging';
+import { filterFeedPapers } from '../lib/feedSearch';
 import type { PaperEntity } from '../lib/view';
 import { validateWeights } from '@opp/core';
 
@@ -18,14 +19,13 @@ export function FeedPage() {
     return { alpha: w.alpha ?? 0.6, beta: w.beta ?? 0.25, gamma: w.gamma ?? 0.15 };
   });
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return view.papers;
-    return view.papers.filter((p) => (p._searchText ?? '').toLowerCase().includes(q));
-  }, [view.papers, query]);
+  const search = useMemo(() => filterFeedPapers(view.papers, query), [view.papers, query]);
+  const searchError = search.error
+    ? t('feed.search.error.' + search.error.code, { at: search.error.at, ...search.error.detail })
+    : null;
 
   // 论文流分页：一次 20 条，滑到末尾自动加载后续 20 条；搜索词或排序方式变了回到第一批
-  const page = usePagedList(filtered, `${query}\u0000${mode}`);
+  const page = usePagedList(search.papers, `${query}\u0000${mode}`);
 
   const onSwipeRate = (p: PaperEntity) => nav(`/paper/${encodeURIComponent(p.entity_id)}`);
   const onSwipeBlock = async (p: PaperEntity) => {
@@ -58,6 +58,9 @@ export function FeedPage() {
           </div>
         )}
         <input className="input searchbar" type="search" placeholder={t('feed.search')} value={query} onChange={(e) => setQuery(e.target.value)} aria-label={t('feed.search')} />
+        <p className={searchError ? 'search-hint error' : 'search-hint'} role={searchError ? 'alert' : undefined}>
+          {searchError ?? t('feed.search.hint')}
+        </p>
         <div className="row" style={{ marginBottom: 8 }}>
           <div className="segmented" role="tablist" aria-label={t('feed.sort')}>
             {MODES.map((m) => (
@@ -110,6 +113,8 @@ export function FeedPage() {
 
         {view.papers.length === 0 ? (
           <EmptyState title={t('feed.empty.title')} desc={t('feed.empty.desc')} cta={<button className="btn primary" onClick={() => nav('/subscriptions')}>{t('feed.empty.cta')}</button>} />
+        ) : searchError ? null : search.papers.length === 0 ? (
+          <p className="faint" style={{ textAlign: 'center', padding: 'var(--s8) 0' }}>{t('feed.search.empty')}</p>
         ) : (
           <ul className="feed-list">
             {page.shown.map((p) => (

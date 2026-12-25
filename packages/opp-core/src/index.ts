@@ -14,3 +14,4 @@ export * from './ratings';
 export * from './sort';
 export * from './blocks';
 export * from './username';
+export * from './search';

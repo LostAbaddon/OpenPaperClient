@@ -201,7 +201,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-weak); }
 textarea.input { min-height: 96px; resize: vertical; line-height: 1.6; }
-.searchbar { width: 100%; margin-bottom: var(--s3); }
+.searchbar { width: 100%; margin-bottom: var(--s2); }
+.search-hint { margin: 0 0 var(--s3); font-size: 0.8125rem; color: var(--ink-3); }
+.search-hint.error { color: var(--danger); }
 
 .segmented { display: inline-flex; background: var(--surface-2); border-radius: var(--r-md); padding: 3px; gap: 2px; }
 .segmented button { border: 0; background: transparent; padding: 6px 12px; border-radius: 12px; font-size: 0.8125rem; cursor: pointer; color: var(--ink-2); min-height: 36px; }

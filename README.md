@@ -5,13 +5,25 @@
 | 项 | 值 |
 | --- | --- |
 | 作者 | LostAbaddon |
-| 应用版本 | 1.0.0 |
+| 应用版本 | 1.1.0 |
 | 协议 | OpenPaperProtocol（OPP）1.0.0 |
 | 端 | macOS · Windows · Android · iOS · 网页端 |
 
 中文 | [English](README.en.md)
 
 **协议**：OpenPaper 是 [OpenPaperProtocol（OPP）1.0.0](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md) 的客户端实现 —— 仓库 `.opp/` 下各文件的格式、签名与聚合规则都由该协议规定，本应用的读取、校验、订阅与排序按协议执行；协议说明见 [OpenPaperProtocol 仓库的 README](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/README.md)。
+
+## 1.1.0 版本亮点
+
+**1.1.0 强化了论文搜索**：论文流的搜索框从「整段关键词子串匹配」升级为「搜索公式」，可以按字段、按发布时间筛选，也可以把多个条件用且 / 或 / 非组合起来。
+
+- **基础搜索项**：`xxx` 与 `(xxx)` 是裸关键词，在标题、摘要、作者、分类里找（不分大小写，`(Lost Abaddon)` 这样的词组作为一个整体匹配）；`T(xxx)` 只搜标题、`D(xxx)` 只搜摘要、`A(xxx)` 只搜作者、`C(xxx)` 只搜分类；`P c 时间` 比较发布时间，`c` 可以是 `<`、`>`、`=`、`<=`、`>=`、`<>`，时间写成 `YYYY/MM/DD` 或 `YY/MM/DD`（两位年按 20YY），可带 `hh:mm` 或 `hh:mm:ss`（按本地时区，没写的时分秒为 0）。
+- **运算**：`+` 或、`*` 且、`!` 非，括号分组，优先级 `!` > `*` > `+`。例如 `(A(LostAbaddon) * D(量子)) + (T(量子) * !D(黑洞))`、`Lost * (Abaddon + Tartarus)`、`(Wahaha Dada) * (P < 2026/12/31 12:30)`、`Alignment + LEAN`（两次关键词搜索的并集）。
+- **写错当场提示**：字段不认识、括号没配对、时间不合法等，搜索框下方会用红字说明错在哪；这时不显示论文列表，也不会当成「没有匹配的论文」——只有合法公式没有命中时才给出这个提示。
+- **不写公式时照旧**是关键词搜索：标题、摘要、作者、分类任一处包含输入就命中，`GPT (2024)`、`3D (2024)` 这类输入不会被当成公式。
+- 分类标签与四种排序（标准 / 纯时间 / 时间正序 / 自定义权重）不变；应用版本在五端与「我的 → 设置」底部的系统信息里同步为 1.1.0，协议仍是 OpenPaperProtocol 1.0.0。
+
+完整的写法与规则见[在论文流里读](#在论文流里读)。
 
 ## 特点
 
@@ -24,6 +36,7 @@
 
 ## 目录
 
+- [1.1.0 版本亮点](#110-版本亮点)
 - [下载](#下载)
 - [界面与导航](#界面与导航)
 - [首次启动与初始化](#首次启动与初始化)
@@ -39,16 +52,44 @@
 
 ## 下载
 
+### 最新版本 1.1.0
+
 | 平台 | 架构 | 安装包 | 大小 |
 | --- | --- | --- | --- |
-| macOS | Apple Silicon（arm64） | [openpaper_v1.0.0_arm64.dmg](dist/openpaper_v1.0.0_arm64.dmg) | 6,164,367 字节 |
-| macOS | Intel（x64） | [openpaper_v1.0.0_x64.dmg](dist/openpaper_v1.0.0_x64.dmg) | 6,390,540 字节 |
-| Windows | x64 | [openpaper_v1.0.0.exe](dist/openpaper_v1.0.0.exe) | 5,311,258 字节 |
-| Android | Android 8.0 及以上 | [openpaper_v1.0.0.apk](dist/openpaper_v1.0.0.apk) | 5,087,689 字节 |
+| macOS | Apple Silicon（arm64） | [openpaper_v1.1.0_arm64.dmg](dist/openpaper_v1.1.0_arm64.dmg) | 6,166,658 字节 |
+| macOS | Intel（x64） | [openpaper_v1.1.0_x64.dmg](dist/openpaper_v1.1.0_x64.dmg) | 6,393,567 字节 |
+| Windows | x64 | [openpaper_v1.1.0.exe](dist/openpaper_v1.1.0.exe) | 5,313,887 字节 |
+| Android | Android 8.0 及以上 | [openpaper_v1.1.0.apk](dist/openpaper_v1.1.0.apk) | 5,091,161 字节 |
 
 SHA-256：
 
 ```
+2692f711bdb541b2a84a8557ce027c1146c84d52a8a20dbd606d1cc0e87a943e  openpaper_v1.1.0_arm64.dmg
+3477c5bebb24148022fac2223a018895db7b08fe0410335406ab53779656d062  openpaper_v1.1.0_x64.dmg
+c5875ed39b28f9bb6f42920aa0eda09e230e605605128ea23b2ecafdaac4463c  openpaper_v1.1.0.exe
+d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1.0.apk
+```
+
+### 历史版本下载
+
+| 版本 | 平台 | 架构 | 安装包 | 大小 |
+| --- | --- | --- | --- | --- |
+| 1.1.0 | macOS | Apple Silicon（arm64） | [openpaper_v1.1.0_arm64.dmg](dist/openpaper_v1.1.0_arm64.dmg) | 6,166,658 字节 |
+| 1.1.0 | macOS | Intel（x64） | [openpaper_v1.1.0_x64.dmg](dist/openpaper_v1.1.0_x64.dmg) | 6,393,567 字节 |
+| 1.1.0 | Windows | x64 | [openpaper_v1.1.0.exe](dist/openpaper_v1.1.0.exe) | 5,313,887 字节 |
+| 1.1.0 | Android | Android 8.0 及以上 | [openpaper_v1.1.0.apk](dist/openpaper_v1.1.0.apk) | 5,091,161 字节 |
+| 1.0.0 | macOS | Apple Silicon（arm64） | [openpaper_v1.0.0_arm64.dmg](dist/openpaper_v1.0.0_arm64.dmg) | 6,164,367 字节 |
+| 1.0.0 | macOS | Intel（x64） | [openpaper_v1.0.0_x64.dmg](dist/openpaper_v1.0.0_x64.dmg) | 6,390,540 字节 |
+| 1.0.0 | Windows | x64 | [openpaper_v1.0.0.exe](dist/openpaper_v1.0.0.exe) | 5,311,258 字节 |
+| 1.0.0 | Android | Android 8.0 及以上 | [openpaper_v1.0.0.apk](dist/openpaper_v1.0.0.apk) | 5,087,689 字节 |
+
+SHA-256：
+
+```
+2692f711bdb541b2a84a8557ce027c1146c84d52a8a20dbd606d1cc0e87a943e  openpaper_v1.1.0_arm64.dmg
+3477c5bebb24148022fac2223a018895db7b08fe0410335406ab53779656d062  openpaper_v1.1.0_x64.dmg
+c5875ed39b28f9bb6f42920aa0eda09e230e605605128ea23b2ecafdaac4463c  openpaper_v1.1.0.exe
+d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1.0.apk
 028314bc0ce052b95f4b6419fb9798a3a8f262d66bea4d33e722a90ad29835de  openpaper_v1.0.0_arm64.dmg
 8ac41c1382b8ba5259a6dcf9d98175500d29eac46a421ca35a3c0487ae545e9c  openpaper_v1.0.0_x64.dmg
 9835e4d4c3f60d666b2cc51485dc98429e6d4d7e9fbfbfe337c1dc92d0639859  openpaper_v1.0.0.exe
@@ -66,7 +107,7 @@ SHA-256：
 
 | 入口 | 内容 |
 | --- | --- |
-| 论文流 | 全部订阅汇总成的一个列表：搜索、排序、分类标签 |
+| 论文流 | 全部订阅汇总成的一个列表：搜索（关键词与搜索公式）、排序、分类标签 |
 | 发布 | 发布论文的表单（`/publish`） |
 | 订阅 | 订阅列表：添加、刷新、暂停 / 恢复、退订、从订阅清单导入 |
 | 我的 | 我的仓库 · 我的评分与评论 · 设备与密钥 · 屏蔽管理 · 设置 |
@@ -162,7 +203,7 @@ SHA-256：
 
 ### 在论文流里读
 
-- 搜索框按标题、作者、分类实时筛选；分类标签只看某一类；排序四选一：标准（评分 + 时间）、纯时间、时间正序、自定义权重。
+- 搜索框实时筛选，支持搜索公式。基础搜索项有三种写法：`xxx` 与 `(xxx)` 是裸关键词，在标题、摘要、作者、分类里找（不分大小写，`(Lost Abaddon)` 这样的词组作为一个整体匹配）；`T(xxx)` 限定标题、`D(xxx)` 限定摘要、`A(xxx)` 限定作者、`C(xxx)` 限定分类；`P c 时间` 比较发布时间，`c` 可以是 `<`、`>`、`=`、`<=`、`>=`、`<>`，时间写成 `YYYY/MM/DD` 或 `YY/MM/DD`，可带 `hh:mm` 或 `hh:mm:ss`（按本地时区，没写的时分秒为 0，两位年按 20YY）。基础搜索项之间用 `+` 或、`*` 且、`!` 非、括号分组，例如 `(A(LostAbaddon) * D(量子)) + (T(量子) * !D(黑洞))`、`Lost * (Abaddon + Tartarus)`、`(Wahaha Dada) * (P < 2026/12/31 12:30)`、`Alignment + LEAN`（两次关键词搜索的并集）。输入里出现 `+` / `*` / `!`、`X(…)`（单个英文字母紧跟括号）、`P` 加比较符或整段被括号括住的 `(xxx)` 就按公式解析，字段只认 `T` / `D` / `A` / `C`，写错就地报错不当作没有结果；都不出现时整段输入按关键词搜标题、摘要、作者、分类。分类标签只看某一类；排序四选一：标准（评分 + 时间）、纯时间、时间正序、自定义权重。
 - 论文行：作者 · 分类 · 期刊（有则显示）· 发布时间 `YYYY/MM/DD` · 来源数，同一行显示。
 - 分页：一次 20 条，滑到列表末尾自动加载后面 20 条，加载完就停；换搜索词或排序方式回到第一批 20 条。作者页的论文列表同样是每批 20 条。
 - 论文行左滑：「评分」（进详情页评分）、「屏蔽这篇论文」。
@@ -227,7 +268,7 @@ Li Na
   - 外观：跟随系统 / 浅色 / 深色
   - 语言：中文 / English
   - 排序权重：α（自身评分）、β（他人评分）、γ（时间），约束 α ≥ β + γ 且三者之和为 1
-  - 页面最下方一行小字：`OpenPaper 1.0.0 · 协议 1.0.0 · <运行端> · 构建 YYYY/MM/DD`
+  - 页面最下方一行小字：`OpenPaper 1.1.0 · 协议 1.0.0 · <运行端> · 构建 YYYY/MM/DD`
 - **我的 → 我的评分与评论**：列出你给过的评分与评论。
 - **导出数据 / 退出登录** 在「我的」页面上。
 
@@ -280,7 +321,7 @@ pnpm dist:build                    # 一键三端，产物收进 dist/openpaper_
 - macOS 双架构需要两个 Rust target：`rustup target add aarch64-apple-darwin x86_64-apple-darwin`。
 - Windows 交叉编译需要 `x86_64-pc-windows-msvc` target、`cargo-xwin`、LLVM（`llvm-rc` / `clang-cl` / `lld-link`）与 NSIS（`makensis`）。
 - Android release 用 `apps/mobile/android/openpaper-release.jks` 与 `apps/mobile/android/keystore.properties` 签名（两者不进版本库，后续升级必须用同一把密钥）。
-- iOS：`pnpm -F @opp/mobile build:ios`（`cap sync ios` → 归档 → 导出 ipa），需要 Xcode 26、已登录的 Apple 账号与 `DEVELOPMENT_TEAM`；工程已备好（`MARKETING_VERSION` 1.0.0），尚未签名出包。
+- iOS：`pnpm -F @opp/mobile build:ios`（`cap sync ios` → 归档 → 导出 ipa），需要 Xcode 26、已登录的 Apple 账号与 `DEVELOPMENT_TEAM`；工程已备好（`MARKETING_VERSION` 1.1.0），尚未签名出包。
 
 ## 文档
 
