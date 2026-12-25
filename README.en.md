@@ -13,6 +13,8 @@
 
 **Protocol**: OpenPaper is a client implementation of [OpenPaperProtocol (OPP) 1.0.0](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md) — the formats, signature rules and aggregation rules for the files under `.opp/` are defined by that protocol, and this app reads, verifies, subscribes and sorts accordingly. For an overview, see the [README of the OpenPaperProtocol repository](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/README.md).
 
+---
+
 ## What it is
 
 - **Content lives in repositories, not on a platform.** Every publisher publishes from their own Git repository: the paper list in `.opp/papers.json`, ratings and comments in `.opp/reviews.json`, author claims in `.opp/claims.json`, identity in `.opp/publisher.json`. The protocol defines the file formats and signature rules; the app reads and verifies accordingly.
@@ -21,6 +23,8 @@
 - **A paper must have a body.** Markdown, PDF, Word, LaTeX and Lean are supported, and every body file is a real file in the repository at `papers/<entry_id>/<original file name>`.
 - **Private keys stay on your device.** Nobody can sign on your behalf; the web backend never touches your private key.
 - **Repository URLs come from you.** No repository is built in. As long as your token can write to a repository — as long as you hold control of it — that repository will work.
+
+---
 
 ## Contents
 
@@ -34,6 +38,8 @@
 - [Documentation](#documentation)
 - [Changelog](#changelog)
 - [Older versions](#older-versions)
+
+---
 
 ## Download
 
@@ -60,6 +66,8 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
 - **Android**: a release-signed APK (APK Signature Scheme v2). Allow "Install unknown apps" when prompted.
 - **iOS and Web**: no iOS package yet (it requires signing with an Apple Developer account). The web app is served by the web backend — see [Run and build from source](#run-and-build-from-source).
 
+---
+
 ## Quick start
 
 The first launch asks you to log in or register: on macOS / Windows / Android / iOS the account is a local profile, while on the web it is an account on the web backend. To publish papers you need a GitHub repository and a fine-grained personal access token that can write to it (GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens; Repository permissions → Contents: Read and write); the wizard includes a direct link.
@@ -79,6 +87,8 @@ The first launch asks you to log in or register: on macOS / Windows / Android / 
 4. **Publish.** Under Publish, fill in title, authors (one per line as `Name | ORCID`; line order is author order), categories (comma separated), optional DOI / arXiv and abstract, and add at least one body file (Markdown, PDF, Word, LaTeX, Lean). Commit to repository pushes the body files and the signed `.opp/papers.json` in one commit to your own repository, and the paper shows up in the feed right away.
 5. **Take part.** On a paper's detail page you can rate (0–10), comment (up to 4,000 characters), claim an author position and file a dispute. All of these need a connected repository and an unlocked private key; offline they are queued and sync automatically once you are back online.
 
+---
+
 ## Search formulas
 
 The feed's search box supports search formulas: narrow by field and by publication time, and combine conditions with and / or / not. Without a formula the whole input is searched as keywords — a paper matches when title, abstract, authors or categories contain it (`GPT (2024)` and `3D (2024)` are not treated as formulas).
@@ -95,6 +105,8 @@ The feed's search box supports search formulas: narrow by field and by publicati
   - `(Wahaha Dada) * (P < 2026/12/31 12:30)`: published before 2026-12-31 12:30:00 and one of the four contains "Wahaha Dada".
   - `Alignment + LEAN`: the union of the two keyword searches.
 
+---
+
 ## Essentials
 
 Four top-level entries: **Papers** (one list aggregating all subscriptions), **Publish**, **Subscriptions**, **Me** (My repository · My ratings & comments · Devices & keys · Blocks · Settings).
@@ -105,6 +117,8 @@ Four top-level entries: **Papers** (one list aggregating all subscriptions), **P
 - **Claims and disputes**: "Claim" next to an author needs at least one piece of evidence (ORCID, public account, institutional email domain); anyone can file a dispute (unauthorized publication / wrong metadata / duplicate / false claim / other) from the detail page.
 - **Blocks**: apply on this device only; lift them under Me → Blocks.
 - **Settings**: appearance (follow system / light / dark), language (中文 / English), ranking weights α (own rating), β (others' ratings), γ (time) with α ≥ β + γ and the three summing to 1.
+
+---
 
 ## Protocol and files in the repository
 
@@ -121,12 +135,16 @@ Four top-level entries: **Papers** (one list aggregating all subscriptions), **P
 
 The full specification is [OPP-Protocol-v1.0.0.md](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md).
 
+---
+
 ## Data and privacy
 
 - **macOS / Windows / Android / iOS**: your account, subscriptions, fetched snapshots and encrypted keys all live on this device. The app talks to no server; Git access goes straight from this device to GitHub.
 - **Web**: your account, subscriptions and fetch cache live in that account's database on the web backend; your private key lives only in your browser's IndexedDB (passphrase-encrypted), and the backend never touches it.
 - Repository URLs are not built in; they are always entered by you at runtime.
 - No recommendations, no usage analytics, no third-party tracking scripts.
+
+---
 
 ## Run and build from source
 
@@ -154,10 +172,14 @@ pnpm dist:build                    # all three in one go, collected into dist/op
 - There is a single source of the version number: `version` in the root `package.json`. Before building, `pnpm dist:build` syncs it into the `package.json` files of `apps/web|desktop|mobile`, `tauri.conf.json`, the Android `versionName` and the iOS `MARKETING_VERSION`; then it builds macOS → Windows → Android in order and finally collects everything into `dist/`, printing sizes and sha256.
 - Per-platform build requirements and signing (the two macOS Rust targets, `cargo-xwin` / LLVM / NSIS for Windows, `openpaper-release.jks` for Android, `pnpm -F @opp/mobile build:ios` and Xcode for iOS) are in [docs/10-client-shells.md](docs/10-client-shells.md).
 
+---
+
 ## Documentation
 
 - [docs/README.md](docs/README.md): the implementation specification set (product scope, architecture, protocol core, Git integration, identity, web backend, offline, design system, UX flows, client shells, testing and acceptance).
 - [OPP-Protocol-v1.0.0.md](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md): the OpenPaperProtocol 1.0.0 specification.
+
+---
 
 ## Changelog
 
@@ -166,6 +188,8 @@ pnpm dist:build                    # all three in one go, collected into dist/op
 **Paper search got stronger**: the feed's search box is upgraded from a whole-input keyword substring match to search formulas — narrow by title, abstract, authors, categories and publication time, and combine conditions with `+` (or), `*` (and) and `!` (not); see [Search formulas](#search-formulas) for the syntax. Errors are reported in red under the box instead of being shown as "no matching papers".
 
 - The app version is 1.1.0 on all five clients; the protocol stays OpenPaperProtocol 1.0.0, and category tags and the four sort modes are unchanged.
+
+---
 
 ## Older versions
 
@@ -194,4 +218,3 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
 9835e4d4c3f60d666b2cc51485dc98429e6d4d7e9fbfbfe337c1dc92d0639859  openpaper_v1.0.0.exe
 4116c46f9fc29b6b59f559081a6d130652914be3c4523eb636c474d9c2f59f1b  openpaper_v1.0.0.apk
 ```
-

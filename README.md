@@ -13,6 +13,8 @@
 
 **协议**：OpenPaper 是 [OpenPaperProtocol（OPP）1.0.0](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md) 的客户端实现 —— 仓库 `.opp/` 下各文件的格式、签名与聚合规则都由该协议规定，本应用的读取、校验、订阅与排序按协议执行；协议说明见 [OpenPaperProtocol 仓库的 README](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/README.md)。
 
+---
+
 ## 特点
 
 - **内容在仓库里，不在平台里。** 每个发布人用自己的 Git 仓库发布：论文列表在 `.opp/papers.json`，评分与评论在 `.opp/reviews.json`，作者认领在 `.opp/claims.json`，身份在 `.opp/publisher.json`。文件格式与签名规则由协议规定，应用按协议读取和校验。
@@ -21,6 +23,8 @@
 - **论文必须有正文。** 支持 Markdown、PDF、Word、LaTeX、Lean 五种格式；每一份正文都是仓库里的真实文件 `papers/<entry_id>/<原文件名>`。
 - **私钥只在本机。** 没有谁能替你签名，网页后台也不接触私钥。
 - **仓库地址来自你自己。** 应用不内置任何仓库；只要令牌对某个仓库有写权限（控制权在你手里），这个仓库就一定能用。
+
+---
 
 ## 目录
 
@@ -34,6 +38,8 @@
 - [文档](#文档)
 - [更新日志](#更新日志)
 - [历史版本下载](#历史版本下载)
+
+---
 
 ## 下载
 
@@ -60,6 +66,8 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
 - **Android**：release 签名包（APK Signature Scheme v2），安装时按提示允许「安装未知来源应用」。
 - **iOS 与网页端**：iOS 安装包暂未提供（需要 Apple Developer 账号签名）；网页端由网页后台托管，见[从源码运行与构建](#从源码运行与构建)。
 
+---
+
 ## 快速上手
 
 第一次打开先登录或注册：macOS / Windows / Android / iOS 的账号是本机档案，网页端是网页后台的账号。要发布论文，需要一个 GitHub 仓库和一枚对它有写权限的 fine-grained personal access token（GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens；Repository permissions → Contents 设为 Read and write），向导里有直达链接。
@@ -79,6 +87,8 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
 4. **发布**。在「发布」里填标题、作者（每行一位 `姓名 | ORCID`，顺序即作者顺序）、分类（逗号分隔）、可选的 DOI / arXiv 与摘要，再加至少一份正文（Markdown、PDF、Word、LaTeX、Lean）。点「提交到仓库」后，正文文件与签名后的 `.opp/papers.json` 在同一次提交里推到你自己的仓库，论文马上出现在论文流里。
 5. **参与**。论文详情页可以评分（0–10）、评论（最多 4000 字）、认领作者位、提出异议；这些写操作都要已接入仓库并解锁私钥，没联网时先排队，联网后自动同步。
 
+---
+
 ## 搜索公式
 
 论文流的搜索框支持搜索公式：按字段、按发布时间筛选，并用「且 / 或 / 非」组合条件。不写成公式时，整段输入按关键词搜索：标题、摘要、作者、分类任一处包含即命中（`GPT (2024)`、`3D (2024)` 这类输入不会被当成公式）。
@@ -95,6 +105,8 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
   - `(Wahaha Dada) * (P < 2026/12/31 12:30)`：发布时间早于 2026-12-31 12:30:00，且四者之一含「Wahaha Dada」。
   - `Alignment + LEAN`：两次关键词搜索的并集。
 
+---
+
 ## 使用要点
 
 四个一级入口：**论文流**（全部订阅汇总成的一个列表）、**发布**、**订阅**、**我的**（我的仓库 · 我的评分与评论 · 设备与密钥 · 屏蔽管理 · 设置）。
@@ -105,6 +117,8 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
 - **认领与异议**：作者名旁的「认领」要至少一项证据（ORCID、公开账号、机构邮箱域名）；别人可以在详情页「提出异议」（未经授权发布 / 元数据有误 / 重复条目 / 冒名认领 / 其他）。
 - **屏蔽**：只在本机生效，在「我的 → 屏蔽管理」解除。
 - **设置**：外观（跟随系统 / 浅色 / 深色）、语言（中文 / English）、排序权重 α（自身评分）、β（他人评分）、γ（时间），满足 α ≥ β + γ 且三者之和为 1。
+
+---
 
 ## 协议与仓库里的文件
 
@@ -121,12 +135,16 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
 
 完整规范见 [OPP-Protocol-v1.0.0.md](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md)。
 
+---
+
 ## 数据与隐私
 
 - **macOS / Windows / Android / iOS**：账号、订阅、抓取到的快照与密钥密文都在这台设备上；应用不连服务器，Git 访问由本机直连 GitHub。
 - **网页端**：账号、订阅与抓取缓存存在该账号的网页后台库里；私钥只在你浏览器的 IndexedDB 里（口令加密），后台不接触私钥。
 - 仓库地址不内置，全部由你在运行时输入。
 - 没有推荐，也没有使用统计或第三方追踪脚本。
+
+---
 
 ## 从源码运行与构建
 
@@ -154,10 +172,14 @@ pnpm dist:build                    # 一键三端，产物收进 dist/openpaper_
 - 版本号只有一个来源：根 `package.json` 的 `version`。`pnpm dist:build` 构建前把它同步到 `apps/web|desktop|mobile` 的 `package.json`、`tauri.conf.json`、Android `versionName` 与 iOS `MARKETING_VERSION`，再依次构建 macOS → Windows → Android，最后收集到 `dist/` 并打印大小与 sha256。
 - 各平台的构建依赖与签名（macOS 的两个 Rust target、Windows 的 `cargo-xwin` / LLVM / NSIS、Android 的 `openpaper-release.jks`、iOS 的 `pnpm -F @opp/mobile build:ios` 与 Xcode）见 [docs/10-client-shells.md](docs/10-client-shells.md)。
 
+---
+
 ## 文档
 
 - [docs/README.md](docs/README.md)：实现规格文档集（产品范围、架构、协议核心、Git 接入、身份、网页后台、离线、设计系统、UX 流程、客户端外壳、测试与验收）。
 - [OPP-Protocol-v1.0.0.md](https://github.com/LostAbaddon/OpenPaperProtocol/blob/master/OPP-Protocol-v1.0.0.md)：OpenPaperProtocol 1.0.0 规范正文。
+
+---
 
 ## 更新日志
 
@@ -166,6 +188,8 @@ pnpm dist:build                    # 一键三端，产物收进 dist/openpaper_
 **强化了论文搜索**：论文流的搜索框从「整段关键词子串匹配」升级为搜索公式 —— 可按标题、摘要、作者、分类与发布时间筛选，并用 `+`（或）、`*`（且）、`!`（非）组合条件；语法见[搜索公式](#搜索公式)。写错时在搜索框下方用红字指出，不再当作「没有匹配的论文」。
 
 - 应用版本在五端同步为 1.1.0；协议仍是 OpenPaperProtocol 1.0.0，分类标签与四种排序不变。
+
+---
 
 ## 历史版本下载
 
@@ -194,4 +218,3 @@ d9133a8cbb49451807bc094ecb428ba2ebe39e418e7196ee4b733ab95134dbf7  openpaper_v1.1
 9835e4d4c3f60d666b2cc51485dc98429e6d4d7e9fbfbfe337c1dc92d0639859  openpaper_v1.0.0.exe
 4116c46f9fc29b6b59f559081a6d130652914be3c4523eb636c474d9c2f59f1b  openpaper_v1.0.0.apk
 ```
-
