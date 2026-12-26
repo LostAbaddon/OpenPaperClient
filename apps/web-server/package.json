@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node --watch --import tsx src/index.ts",
     "start": "node --import tsx src/index.ts",
-    "test": "vitest run",
+    "test": "vitest run --pool=threads",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {

@@ -68,6 +68,8 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // threads 池：不开 Node 子进程（默认 forks 池在沙箱里 kill 掉 worker 会被拒，留下孤儿进程）
+    pool: 'threads',
     include: ['src/**/*.test.ts', 'test/**/*.test.ts'],
   },
 });
