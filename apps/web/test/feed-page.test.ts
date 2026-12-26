@@ -1,9 +1,21 @@
 // @vitest-environment jsdom
 import { createElement } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { FeedPage } from '../src/pages/FeedPage';
+
+const appMock = vi.hoisted(() => ({
+  refreshSubscriptions: vi.fn(async () => {}),
+  toast: vi.fn(),
+  offline: false,
+}));
+
+beforeEach(() => {
+  appMock.refreshSubscriptions.mockClear();
+  appMock.toast.mockClear();
+  appMock.offline = false;
+});
 
 vi.mock('../src/lib/state', async () => {
   const React = await import('react');
@@ -61,14 +73,15 @@ vi.mock('../src/lib/state', async () => {
         setQuery,
         mode: 'standard',
         setMode: () => {},
-        offline: false,
+        offline: appMock.offline,
         outbox: [],
         lang: 'zh-CN',
         setLang: () => {},
-        toast: () => {},
+        toast: appMock.toast,
         addBlock: async () => {},
         saveWeights: async () => {},
         snapshot: null,
+        refreshSubscriptions: appMock.refreshSubscriptions,
       };
     },
   };
@@ -138,3 +151,52 @@ describe('论文流页面：搜索公式', () => {
     expect(screen.getByText('Lost in Translation')).toBeTruthy();
   });
 });
+
+async function renderFeedAsync() {
+  let r!: ReturnType<typeof render>;
+  await act(async () => {
+    r = render(createElement(MemoryRouter, null, createElement(FeedPage)));
+  });
+  return r;
+}
+
+describe('论文流页面：强制刷新', () => {
+  afterEach(() => cleanup());
+
+  it('进入论文流页面时自动强制更新一次，重渲染不会重复触发', async () => {
+    const r = await renderFeedAsync();
+    expect(appMock.refreshSubscriptions).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      r.rerender(createElement(MemoryRouter, null, createElement(FeedPage)));
+    });
+    expect(appMock.refreshSubscriptions).toHaveBeenCalledTimes(1);
+  });
+
+  it('顶栏的强制刷新按钮只有图标、没有文字', async () => {
+    await renderFeedAsync();
+    const btn = screen.getByRole('button', { name: '强制刷新' });
+    expect(btn.textContent).toBe('');
+    expect(btn.querySelector('svg')).toBeTruthy();
+  });
+
+  it('点强制刷新按钮会再强制更新一次', async () => {
+    await renderFeedAsync();
+    const btn = screen.getByRole('button', { name: '强制刷新' }) as HTMLButtonElement;
+    expect(btn.disabled).toBe(false);
+
+    await act(async () => {
+      fireEvent.click(btn);
+    });
+    expect(appMock.refreshSubscriptions).toHaveBeenCalledTimes(2);
+    expect(appMock.toast).toHaveBeenCalledWith('已同步');
+  });
+
+  it('离线时进入页面不强制更新，按钮禁用', async () => {
+    appMock.offline = true;
+    await renderFeedAsync();
+    expect(appMock.refreshSubscriptions).not.toHaveBeenCalled();
+    expect((screen.getByRole('button', { name: '强制刷新' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+

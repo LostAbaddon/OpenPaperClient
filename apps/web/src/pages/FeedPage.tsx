@@ -1,19 +1,21 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AppBar, BottomSheet, EmptyState, PaperCard, SwipeRow, Working } from '../components/ui';
+import { AppBar, BottomSheet, EmptyState, Icon, PaperCard, Spinner, SwipeRow, Working } from '../components/ui';
 import { useApp } from '../lib/state';
 import { usePagedList } from '../lib/paging';
 import { filterFeedPapers } from '../lib/feedSearch';
+import { ApiError } from '../lib/api';
 import type { PaperEntity } from '../lib/view';
 import { validateWeights } from '@opp/core';
 
 const MODES = ['standard', 'time_desc', 'time_asc', 'custom'] as const;
 
 export function FeedPage() {
-  const { view, t, query, setQuery, mode, setMode, offline, outbox, lang, setLang, toast, addBlock, saveWeights, snapshot } = useApp();
+  const { view, t, query, setQuery, mode, setMode, offline, outbox, lang, setLang, toast, addBlock, saveWeights, snapshot, refreshSubscriptions } = useApp();
   const nav = useNavigate();
   const [sortOpen, setSortOpen] = useState(false);
   const [savingWeights, setSavingWeights] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [weights, setWeights] = useState(() => {
     const w = (snapshot?.settings?.weights as { alpha?: number; beta?: number; gamma?: number } | undefined) ?? {};
     return { alpha: w.alpha ?? 0.6, beta: w.beta ?? 0.25, gamma: w.gamma ?? 0.15 };
@@ -26,6 +28,35 @@ export function FeedPage() {
 
   // 论文流分页：一次 20 条，滑到末尾自动加载后续 20 条；搜索词或排序方式变了回到第一批
   const page = usePagedList(search.papers, `${query}\u0000${mode}`);
+
+  // 强制刷新：让网页后台 / 本机引擎把全部订阅重新抓一遍，再拉最新快照（不是只读本机缓存）
+  const forceRefresh = useCallback(
+    async (manual: boolean) => {
+      setRefreshing(true);
+      try {
+        await refreshSubscriptions();
+        if (manual) toast(t('toast.synced'));
+      } catch (e) {
+        if (!manual) return;
+        const err = e as ApiError;
+        const key = 'error.' + (err?.code ?? 'GENERIC');
+        const msg = t(key);
+        toast(msg === key ? err?.message || t('error.GENERIC') : msg);
+      } finally {
+        setRefreshing(false);
+      }
+    },
+    [refreshSubscriptions, t, toast],
+  );
+
+  // 进入论文流页面时强制更新一次（一次进入只跑一次；离线时跳过，恢复联网由全局监听处理）
+  const entered = useRef(false);
+  useEffect(() => {
+    if (entered.current) return;
+    entered.current = true;
+    if (offline) return;
+    void forceRefresh(false);
+  }, [forceRefresh, offline]);
 
   const onSwipeRate = (p: PaperEntity) => nav(`/paper/${encodeURIComponent(p.entity_id)}`);
   const onSwipeBlock = async (p: PaperEntity) => {
@@ -42,11 +73,22 @@ export function FeedPage() {
       <AppBar
         title={t('feed.title')}
         right={
-          <button className="iconbtn" aria-label={t('feed.sort')} onClick={() => setSortOpen(true)}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-              <path d="M4 7h16M7 12h10M10 17h4" />
-            </svg>
-          </button>
+          <>
+            <button
+              className="iconbtn"
+              aria-label={t('feed.refresh')}
+              aria-busy={refreshing}
+              disabled={offline || refreshing}
+              onClick={() => void forceRefresh(true)}
+            >
+              {refreshing ? <Spinner size={18} /> : <Icon name="refresh" />}
+            </button>
+            <button className="iconbtn" aria-label={t('feed.sort')} onClick={() => setSortOpen(true)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <path d="M4 7h16M7 12h10M10 17h4" />
+              </svg>
+            </button>
+          </>
         }
       />
       <main className="app-main">
