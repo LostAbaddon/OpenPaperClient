@@ -19,3 +19,4 @@ apps/mobile/ios/App/Pods/
 apps/desktop/src-tauri/target/
 apps/desktop/src-tauri/gen/
 *.tsbuildinfo
+.agents/memory/memory.db*
