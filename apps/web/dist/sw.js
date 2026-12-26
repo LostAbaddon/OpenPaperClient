@@ -1,5 +1,5 @@
 /* OpenPaper Service Worker（构建时由 vite 插件注入清单与构建号） */
-const BUILD = 'my4hqbqi';
+const BUILD = 'my4ki7zk';
 const MANIFEST = ["/apple-touch-icon.png","/assets/index-DBb-xUCE.js","/assets/index-DpykAts3.css","/favicon-32.png","/icon-192.png","/icon-512.png","/icon.svg","/index.html","/manifest.webmanifest","/vendor/markup.js"];
 const SHELL = 'op-shell-' + BUILD;
 const STATIC = 'op-static-' + BUILD;
